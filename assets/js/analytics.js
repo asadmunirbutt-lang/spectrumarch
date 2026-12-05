@@ -1,6 +1,8 @@
 // Google tag (GA4 / Google Ads), loaded only when an ID is set on this script's
 // data attributes. Records Ad Grants conversions: waitlist requests, and clicks
-// on our email address and phone number. No form contents are sent.
+// on our email address and phone number. The Google Ads tag may send a hashed
+// copy of the waitlist email address for conversion measurement; nothing else
+// typed into the form is sent by this script.
 // The Google Ads "Submit lead form" conversion fires only when the waitlist
 // form is completed and submitted, never on links that just open the form.
 (function () {
