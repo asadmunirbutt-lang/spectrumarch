@@ -8,6 +8,7 @@ GA_ID = os.environ.get("GA_MEASUREMENT_ID", "G-MR3WG3T594")   # GA4 property: sp
 ADS_ID = os.environ.get("GOOGLE_ADS_ID", "AW-18508824359")   # Google Ads (Ad Grants) account tag
 ADS_LEAD = os.environ.get("GOOGLE_ADS_LEAD", "AW-18508824359/Wl01CNDAxpodEKf-2PlE")  # "Submit lead form" conversion
 TRACKING = bool(GA_ID or ADS_ID)
+WL_JS = '  <script src="/assets/js/waitlist.js?v=20261205b" defer></script>\n'
 EMAIL = "info@spectrumarch.org"
 PHONE = "317-991-0361"
 TEL = "+13179910361"
@@ -745,10 +746,10 @@ WAITLIST_FORM = f'''        <form id="waitlist-form" class="form" novalidate>
 
           <p id="wl-error" class="form-error" role="alert" hidden></p>
           <button class="btn btn-primary" type="submit">Join the waitlist</button>
-          <p class="hint">Pressing the button opens a pre-filled email in your email app. Press <strong>Send</strong> to finish. Nothing is shared until you do.</p>
+          <p class="hint">Your answers go only to Spectrum Arch, through a Google Form. We use them to contact you about Support Brokerage.</p>
           <div id="wl-done" class="callout" hidden tabindex="-1">
-            <h3>Almost done: please press Send in your email app.</h3>
-            <p>If your email app didn't open, email the same details to <a href="mailto:{EMAIL}">{EMAIL}</a> or call <a href="tel:{TEL}">{PHONE}</a>.</p>
+            <h3>Thank you, you're on the waitlist.</h3>
+            <p>We'll be in touch soon. If you have questions in the meantime, email <a href="mailto:{EMAIL}">{EMAIL}</a> or call <a href="tel:{TEL}">{PHONE}</a>.</p>
           </div>
         </form>
 '''
@@ -778,7 +779,7 @@ f'''    <section class="page-head">
         </ol>
       </div>
     </section>
-''', head_extra='  <script src="/assets/js/waitlist.js" defer></script>\n', full_title="Join the Support Brokerage Waitlist | Spectrum Arch")
+''', head_extra=WL_JS, full_title="Join the Support Brokerage Waitlist | Spectrum Arch")
 
 # ---------------- 404 ----------------
 page("404.html", "Page not found", "The page you were looking for could not be found.",
@@ -1088,7 +1089,7 @@ page("privacy.html", "Privacy policy",
 f'''    <section class="page-head">
       <div class="container">
         <h1>Privacy policy</h1>
-        <p class="lead">Last updated October 7, 2026.</p>
+        <p class="lead">Last updated December 5, 2026.</p>
       </div>
     </section>
 
@@ -1096,7 +1097,7 @@ f'''    <section class="page-head">
       <div class="container">
         <h2>What this website collects</h2>
 {PRIVACY_ANALYTICS}
-        <p>Our waitlist form does not send anything to this website. When you press the button, it opens a pre-filled email in your own email app, addressed to {EMAIL}. Nothing is shared until you choose to send that email.</p>
+        <p>When you join the waitlist, the answers you type are sent to a Google Form that only Spectrum Arch can see. Google stores them for us under its own privacy policy. We use them only to contact you about Support Brokerage, and you can ask us to delete them at any time by emailing {EMAIL}.</p>
         <p>Like almost every website, our hosting provider, Microsoft Azure, keeps standard technical logs (such as IP address, browser type, and the pages requested) to keep the site running and secure. We do not use these logs to identify visitors.</p>
 
         <h2>When you contact us</h2>
@@ -1379,7 +1380,6 @@ AREA_PAGES = []
 # =====================================================================
 # Ad Grants landing pages (noindex; not in nav or sitemap)
 # =====================================================================
-WL_JS = '  <script src="/assets/js/waitlist.js" defer></script>\n'
 
 page("find-a-support-broker.html", "Find an OPWDD Support Broker",
  "Spectrum Arch connects families in Saratoga, Albany, Schenectady, Rensselaer and the Capital Region with OPWDD-authorized Support Brokers. Join our list and we'll call you.",
