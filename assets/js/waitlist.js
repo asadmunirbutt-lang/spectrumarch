@@ -64,7 +64,7 @@
     }).then(function () {
       if (window.saTrack) window.saTrack('waitlist_request', { county: val('wl-county') });
       form.reset();
-      if (button) button.hidden = true;
+      if (button) button.style.display = 'none';
       done.hidden = false;
       done.focus();
     }).catch(function () {
