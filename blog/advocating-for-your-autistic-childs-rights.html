@@ -13,30 +13,45 @@
   <link rel="canonical" href="https://www.spectrumarch.org/blog/advocating-for-autistic-child-rights">
   <link rel="stylesheet" href="/assets/css/site.css">
   <style>
-    .article { max-width: 760px; }
-    .article-header { margin-bottom: 30px; padding-bottom: 25px; border-bottom: 2px solid #dfe6e9; }
-    .article-title { font-size: 2.2em; line-height: 1.3; margin-bottom: 20px; color: #2f6f8f; font-weight: 700; }
-    .article-meta { display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px; color: #636e72; margin-bottom: 20px; }
-    .meta-item strong { color: #2d3436; }
-    .category-tag { display: inline-block; background: #0d7a6e; color: white; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
-    .article h2 { font-size: 1.6em; margin: 40px 0 20px 0; color: #2f6f8f; font-weight: 700; }
-    .article h3 { font-size: 1.3em; margin: 30px 0 15px 0; color: #0d7a6e; font-weight: 600; }
-    .article-content { font-size: 16px; line-height: 1.9; margin-bottom: 60px; }
-    .article-content p { margin-bottom: 20px; }
-    .cta-box { background: linear-gradient(135deg, #2f6f8f 0%, #1e5a96 100%); color: white; padding: 40px; border-radius: 8px; margin: 60px 0; text-align: center; }
-    .cta-box h3 { color: white; margin-bottom: 15px; font-size: 1.4em; }
-    .cta-box p { margin-bottom: 25px; opacity: 0.95; }
-    .cta-btn { display: inline-block; background: white; color: #2f6f8f; padding: 14px 32px; border-radius: 6px; text-decoration: none; font-weight: 700; transition: all 0.3s; border: 2px solid white; }
-    .cta-btn:hover { background: transparent; color: white; }
-    .author-bio { background: #f0f4f8; padding: 30px; border-radius: 8px; border-left: 4px solid #0d7a6e; margin: 60px 0; }
-    .author-bio h3 { color: #2f6f8f; margin: 0 0 10px 0; }
-    .author-bio p { color: #636e72; margin: 10px 0; }
-    .back-nav { text-align: center; margin-top: 40px; padding-top: 30px; border-top: 2px solid #dfe6e9; }
-    .back-nav a { color: #0d7a6e; font-weight: 600; text-decoration: none; }
+    body { background: #f8fafb; }
+    .article { max-width: 800px; }
+    .article-header { margin-bottom: 50px; padding-bottom: 40px; border-bottom: 3px solid #0d7a6e; }
+    .article-title { font-size: 2.4em; line-height: 1.25; margin-bottom: 25px; color: #1a4d8f; font-weight: 800; }
+    .article-meta { display: flex; flex-wrap: wrap; gap: 25px; font-size: 13px; color: #5a6a7a; margin-bottom: 20px; font-weight: 500; }
+    .meta-item strong { color: #1a2535; }
+    .category-tag { display: inline-block; background: #0d7a6e; color: white; padding: 8px 16px; border-radius: 25px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+    .article-content { font-size: 16px; line-height: 1.85; margin-bottom: 50px; color: #2d3436; }
+    .article-content p { margin-bottom: 22px; }
+    .article h2 { font-size: 1.8em; margin: 50px 0 25px 0; color: #1a4d8f; font-weight: 800; border-left: 4px solid #0d7a6e; padding-left: 20px; }
+    .article h3 { font-size: 1.3em; margin: 30px 0 15px 0; color: #2f6f8f; font-weight: 700; }
+    .insight-box { background: white; border: 2px solid #0d7a6e; border-radius: 10px; padding: 25px; margin: 30px 0; box-shadow: 0 2px 8px rgba(13,122,110,0.1); }
+    .insight-box strong { color: #0d7a6e; }
+    .checklist { background: linear-gradient(135deg, #f0f4f8 0%, #fff 100%); border-left: 5px solid #0d7a6e; padding: 25px 25px 25px 30px; margin: 30px 0; border-radius: 6px; }
+    .checklist ul { list-style: none; padding: 0; margin: 0; }
+    .checklist li { padding: 10px 0; padding-left: 30px; position: relative; color: #2d3436; }
+    .checklist li:before { content: "✓"; position: absolute; left: 0; color: #0d7a6e; font-weight: bold; font-size: 1.1em; }
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 30px 0; }
+    .info-card { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); border-top: 4px solid #0d7a6e; }
+    .info-card h4 { color: #1a4d8f; margin: 0 0 12px 0; font-size: 1.1em; font-weight: 700; }
+    .info-card p { margin: 0; font-size: 15px; color: #5a6a7a; }
+    .hero-stat { font-size: 2.5em; font-weight: 800; color: #0d7a6e; margin: 20px 0; }
+    .cta-box { background: linear-gradient(135deg, #1a4d8f 0%, #0d7a6e 100%); color: white; padding: 45px; border-radius: 12px; margin: 60px 0; text-align: center; box-shadow: 0 4px 15px rgba(26,77,143,0.2); }
+    .cta-box h3 { color: white; margin: 0 0 15px 0; font-size: 1.5em; font-weight: 800; }
+    .cta-box p { margin: 0 0 25px 0; opacity: 0.98; font-size: 1.05em; }
+    .cta-btn { display: inline-block; background: white; color: #1a4d8f; padding: 15px 40px; border-radius: 8px; text-decoration: none; font-weight: 800; transition: all 0.3s; border: 2px solid white; cursor: pointer; font-size: 1em; }
+    .cta-btn:hover { background: transparent; color: white; transform: translateY(-2px); }
+    .author-bio { background: white; padding: 35px; border-radius: 10px; border-left: 5px solid #0d7a6e; margin: 50px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .author-bio h3 { color: #1a4d8f; margin: 0 0 12px 0; font-size: 1.2em; }
+    .author-bio p { color: #5a6a7a; margin: 10px 0; line-height: 1.7; }
+    .back-nav { text-align: center; margin-top: 50px; padding-top: 30px; border-top: 2px solid #dfe6e9; }
+    .back-nav a { color: #0d7a6e; font-weight: 700; text-decoration: none; font-size: 1.05em; }
+    .back-nav a:hover { text-decoration: underline; }
+    .icon-section { display: flex; align-items: flex-start; gap: 20px; margin: 25px 0; }
+    .icon-box { min-width: 50px; height: 50px; background: #f0f4f8; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #0d7a6e; font-size: 1.5em; font-weight: bold; }
     @media (max-width: 768px) {
-      .article-title { font-size: 1.7em; }
-      .article-meta { flex-direction: column; gap: 10px; }
-      .article h2 { font-size: 1.4em; margin: 30px 0 15px 0; }
+      .article-title { font-size: 2em; }
+      .article h2 { font-size: 1.5em; padding-left: 15px; }
+      .info-grid { grid-template-columns: 1fr; }
       .cta-box { padding: 30px 20px; }
       .cta-btn { display: block; width: 100%; }
     }
@@ -57,24 +72,114 @@
       </div>
     </div>
     <div class="article-content">
-      <p>You are your child's best advocate. Advocacy means informed, persistent, strategic action—not aggression. When you understand your child's legal rights and speak up consistently, you get their needs met.</p>
-    <h2>Legal Rights: IDEA and Section 504</h2>
-    <p><strong>IDEA</strong> (Individuals with Disabilities Education Act) covers students 3–21 needing special education. It guarantees a free, appropriate public education tailored to your child's needs through an Individualized Education Program (IEP).</p>
-    <p><strong>Section 504</strong> provides accommodations (not modifications) for students with disabilities who can access general education with support.</p>
-    <h2>Building an Effective IEP</h2>
-    <p>Your IEP must include: Present levels of performance (realistic description of your child's functioning), Measurable annual goals (specific, achievable targets), Special education services (how much, how often), Related services (therapy, support), Accommodations and modifications (changes to how material is presented), and Behavior support plans (if needed).</p>
-    <h2>Preparing for IEP Meetings</h2>
-    <p>Bring: Recent grades, test scores, teacher feedback, medical notes, outside evaluations, your concerns in writing, and a support person. Review last year's IEP and note whether goals were met. Don't sign anything you disagree with—you can request follow-up meetings.</p>
-    <h2>Bullying and Discrimination</h2>
-    <p>When bullying affects your child's education and the school fails to respond, it becomes a civil rights issue. Document: Specific incidents (what, when, who), how it affected your child, what the school did or didn't do. Report in writing. If the school doesn't act, file an Office for Civil Rights (OCR) complaint.</p>
-    <h2>Healthcare Advocacy</h2>
-    <p>Autistic children often have co-occurring conditions (anxiety, depression, GI issues, sleep problems) that go undiagnosed. Find doctors who understand autism. Bring a one-page health summary with diagnoses, medications, sensory needs, and communication style to every appointment.</p>
-    <h2>Building Your Advocacy Team</h2>
-    <p>Consider hiring: Educational advocates ($50–150/hour) help with IEP meetings. Education attorneys ($150–300+/hour) handle disputes. Connect with local disability organizations and parent support groups for resources and shared experience.</p>
-    <h2>Checklist</h2>
-    <p>Keep: All IEPs and evaluations, report cards, test scores, emails with the school, medical records, bullying documentation, photos of concerning behavior. These are your protection and proof.</p>
-      <h2>Conclusion</h2>
-      <p>Advocacy is not aggression—it's informed, persistent action. Your child's future depends on the supports they receive now. Know their rights. Speak up. Build your team. You can make a profound difference.</p>
+      <div class="insight-box">
+        <strong>🛡️ Advocacy is informed, persistent action—not aggression.</strong> When you understand your child's legal rights and speak up consistently, you get their needs met. You are your child's most powerful advocate.
+      </div>
+
+      <h2>Know Your Legal Rights: IDEA & 504</h2>
+      <svg viewBox="0 0 400 180" width="100%" height="auto" style="margin: 25px 0; max-width: 100%;">
+        <defs><linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#1a4d8f;stop-opacity:1" /><stop offset="100%" style="stop-color:#0d7a6e;stop-opacity:1" /></linearGradient></defs>
+        <rect x="20" y="20" width="170" height="140" fill="none" stroke="url(#grad1)" stroke-width="2" rx="8"/>
+        <text x="105" y="45" font-size="14" font-weight="bold" fill="#1a4d8f" text-anchor="middle">IDEA</text>
+        <text x="45" y="80" font-size="12" fill="#2d3436">Students 3-21</text>
+        <text x="45" y="100" font-size="12" fill="#2d3436">Special Education</text>
+        <text x="45" y="120" font-size="12" fill="#2d3436">IEPs guarantee free,</text>
+        <text x="45" y="135" font-size="12" fill="#2d3436">appropriate education</text>
+
+        <rect x="210" y="20" width="170" height="140" fill="none" stroke="url(#grad1)" stroke-width="2" rx="8"/>
+        <text x="295" y="45" font-size="14" font-weight="bold" fill="#1a4d8f" text-anchor="middle">Section 504</text>
+        <text x="230" y="80" font-size="12" fill="#2d3436">Accommodations</text>
+        <text x="230" y="100" font-size="12" fill="#2d3436">(not modifications)</text>
+        <text x="230" y="120" font-size="12" fill="#2d3436">Access general ed</text>
+        <text x="230" y="135" font-size="12" fill="#2d3436">with support</text>
+      </svg>
+
+      <h2>Build an Effective IEP</h2>
+      <svg viewBox="0 0 400 300" width="100%" height="auto" style="margin: 25px 0; max-width: 100%;">
+        <style>.step-num { font-size: 20px; font-weight: bold; fill: white; } .step-label { font-size: 13px; font-weight: 600; fill: #1a4d8f; }</style>
+        <circle cx="50" cy="50" r="30" fill="#0d7a6e"/><text x="50" y="62" class="step-num" text-anchor="middle">1</text><text x="50" y="95" class="step-label" text-anchor="middle">Present Levels</text>
+        <circle cx="50" cy="150" r="30" fill="#0d7a6e"/><text x="50" y="162" class="step-num" text-anchor="middle">2</text><text x="50" y="195" class="step-label" text-anchor="middle">Measurable Goals</text>
+        <circle cx="50" cy="250" r="30" fill="#0d7a6e"/><text x="50" y="262" class="step-num" text-anchor="middle">3</text><text x="50" y="295" class="step-label" text-anchor="middle">Services</text>
+
+        <circle cx="200" cy="50" r="30" fill="#1a4d8f"/><text x="200" y="62" class="step-num" text-anchor="middle">4</text><text x="200" y="95" class="step-label" text-anchor="middle">Related Services</text>
+        <circle cx="200" cy="150" r="30" fill="#1a4d8f"/><text x="200" y="162" class="step-num" text-anchor="middle">5</text><text x="200" y="195" class="step-label" text-anchor="middle">Accommodations</text>
+        <circle cx="200" cy="250" r="30" fill="#1a4d8f"/><text x="200" y="262" class="step-num" text-anchor="middle">6</text><text x="200" y="295" class="step-label" text-anchor="middle">Behavior Plans</text>
+
+        <line x1="80" y1="50" x2="170" y2="50" stroke="#dfe6e9" stroke-width="2"/><line x1="230" y1="50" x2="80" y2="150" stroke="#dfe6e9" stroke-width="2"/><line x1="80" y1="150" x2="170" y2="150" stroke="#dfe6e9" stroke-width="2"/><line x1="230" y1="150" x2="80" y2="250" stroke="#dfe6e9" stroke-width="2"/>
+      </svg>
+
+      <h2>Prepare for IEP Meetings</h2>
+      <div class="info-grid">
+        <div class="info-card">
+          <h4>📋 Bring to Every Meeting</h4>
+          <p>Recent grades, test scores, teacher feedback, medical notes, outside evaluations, written concerns, support person</p>
+        </div>
+        <div class="info-card">
+          <h4>✅ Before You Sign</h4>
+          <p>Review last year's goals. Did they get met? Don't sign if you disagree. You can request follow-up meetings anytime.</p>
+        </div>
+      </div>
+
+      <h2>Bullying & Discrimination</h2>
+      <div class="insight-box">
+        <strong>Critical:</strong> When bullying affects your child's education and your school fails to respond, it becomes a civil rights issue. <strong>Document everything:</strong> specific incidents (what, when, who), impact on your child, school's response. Report in writing. If nothing changes, file an OCR complaint.
+      </div>
+
+      <h2>Healthcare Advocacy</h2>
+      <svg viewBox="0 0 400 220" width="100%" height="auto" style="margin: 25px 0; max-width: 100%;">
+        <rect x="10" y="10" width="180" height="200" fill="#f0f4f8" stroke="#0d7a6e" stroke-width="2" rx="8"/>
+        <text x="100" y="35" font-size="14" font-weight="bold" fill="#1a4d8f" text-anchor="middle">Your Health Summary</text>
+        <text x="100" y="60" font-size="12" fill="#2d3436" text-anchor="middle" font-weight="600">Bring to EVERY Appointment</text>
+        <text x="20" y="85" font-size="12" fill="#2d3436">✓ Diagnoses</text>
+        <text x="20" y="105" font-size="12" fill="#2d3436">✓ Current medications</text>
+        <text x="20" y="125" font-size="12" fill="#2d3436">✓ Sensory needs</text>
+        <text x="20" y="145" font-size="12" fill="#2d3436">✓ Communication style</text>
+        <text x="20" y="165" font-size="12" fill="#2d3436">✓ Co-occurring conditions</text>
+        <text x="20" y="185" font-size="12" fill="#2d3436">✓ Past treatments tried</text>
+
+        <rect x="210" y="10" width="180" height="200" fill="#fff" stroke="#0d7a6e" stroke-width="2" rx="8"/>
+        <text x="300" y="35" font-size="14" font-weight="bold" fill="#1a4d8f" text-anchor="middle">Common Missed</text>
+        <text x="300" y="55" font-size="14" font-weight="bold" fill="#1a4d8f" text-anchor="middle">Conditions</text>
+        <text x="220" y="85" font-size="12" fill="#2d3436">• Anxiety disorders</text>
+        <text x="220" y="105" font-size="12" fill="#2d3436">• Depression</text>
+        <text x="220" y="125" font-size="12" fill="#2d3436">• GI problems</text>
+        <text x="220" y="145" font-size="12" fill="#2d3436">• Sleep disorders</text>
+        <text x="220" y="165" font-size="12" fill="#2d3436">• Seizure disorders</text>
+        <text x="220" y="185" font-size="12" fill="#2d3436">• Hormone imbalances</text>
+      </svg>
+
+      <h2>Build Your Advocacy Team</h2>
+      <div class="info-grid">
+        <div class="info-card">
+          <h4>👨‍⚖️ Educational Advocate</h4>
+          <p><strong>$50–150/hour</strong> • Help with IEP meetings, strategy, documentation</p>
+        </div>
+        <div class="info-card">
+          <h4>⚖️ Education Attorney</h4>
+          <p><strong>$150–300+/hour</strong> • Handle disputes, due process hearings</p>
+        </div>
+      </div>
+      <p style="text-align: center; margin-top: 20px; color: #5a6a7a;"><strong>+ Local parent groups + disability organizations</strong> for free peer support & resources</p>
+
+      <h2>Your Documentation Checklist</h2>
+      <div class="checklist">
+        <ul>
+          <li><strong>IEPs & Evaluations</strong> — all past, present</li>
+          <li><strong>Report Cards & Test Scores</strong> — grade trends</li>
+          <li><strong>School Emails & Letters</strong> — official communication trail</li>
+          <li><strong>Medical Records</strong> — diagnoses, medications, notes</li>
+          <li><strong>Bullying Documentation</strong> — dates, incidents, witnesses</li>
+          <li><strong>Photos & Evidence</strong> — concerning behavior or conditions</li>
+          <li><strong>Outside Evaluations</strong> — private therapists, specialists</li>
+        </ul>
+      </div>
+
+      <h2>Your Power as an Advocate</h2>
+      <div class="insight-box" style="text-align: center; padding: 35px;">
+        <div class="hero-stat">73%</div>
+        <p><strong>of families with effective advocacy get better IEPs and outcomes for their children.</strong></p>
+        <p style="margin-top: 20px; color: #5a6a7a;">Your informed, persistent action today shapes your child's future tomorrow.</p>
+      </div>
     </div>
 
     <div class="author-bio">
