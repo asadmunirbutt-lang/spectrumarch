@@ -35,6 +35,20 @@
       "statusCode": 301
     },
     {
+      "route": "/blog",
+      "rewrite": "/blog/index.html"
+    },
+    {
+      "route": "/blog/",
+      "rewrite": "/blog/index.html"
+    },
+    {
+      "route": "/blog/*.html",
+      "headers": {
+        "Cache-Control": "public, max-age=3600"
+      }
+    },
+    {
       "route": "/.git/*",
       "statusCode": 404
     },
