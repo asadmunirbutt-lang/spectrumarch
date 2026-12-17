@@ -75,6 +75,13 @@ def page(fname, title, desc, body, head_extra="", noindex=False, full_title=None
     canon = SITE + "/" + ("" if fname=="index.html" else fname)
     if full_title is None:
         full_title = "Spectrum Arch, Inc. — Building the Arch to Independence" if fname=="index.html" else f"{title} | Spectrum Arch, Inc."
+    # Google shows roughly 60 characters of a title and 160 of a description.
+    # Drop the brand suffix from long titles and trim long descriptions at a word.
+    for suffix in (" | Spectrum Arch, Inc.", " | Spectrum Arch"):
+        if len(full_title) > 65 and full_title.endswith(suffix):
+            full_title = full_title[:-len(suffix)]
+    if len(desc) > 160:
+        desc = desc[:157].rsplit(" ", 1)[0].rstrip(",.;:") + "…"
     if noindex:
         seo = '  <meta name="robots" content="noindex">\n'
     else:

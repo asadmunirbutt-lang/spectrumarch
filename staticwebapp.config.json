@@ -35,11 +35,6 @@
       "statusCode": 301
     },
     {
-      "route": "/blog",
-      "rewrite": "/blog/index.html",
-      "statusCode": 200
-    },
-    {
       "route": "/.git/*",
       "statusCode": 404
     },
