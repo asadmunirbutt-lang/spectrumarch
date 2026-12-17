@@ -1,0 +1,331 @@
+/* High-Craft Transitions Module */
+
+/* ===== 1. LIQUID HEART (Donation/Favorite Button) ===== */
+.liquid-heart {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e8a020;
+  font-size: 24px;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.liquid-heart::before {
+  content: '♡';
+  display: block;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.liquid-heart:hover {
+  border-color: #e8a020;
+  background: rgba(232, 160, 32, 0.08);
+  transform: scale(1.15);
+}
+
+.liquid-heart:active {
+  animation: heart-pulse 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.liquid-heart.active::before {
+  content: '♥';
+  animation: heart-fill 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes heart-pulse {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.3); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+@keyframes heart-fill {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; color: #e8a020; }
+}
+
+/* ===== 2. TOGGLE SQUASH (Accordion) ===== */
+.toggle-squash {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0d7a6e;
+  font-size: 18px;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  padding: 0;
+}
+
+.toggle-squash::before {
+  content: '▼';
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.toggle-squash[aria-expanded="true"]::before {
+  transform: scaleY(0.6) scaleX(1.2);
+  animation: squash-expand 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes squash-expand {
+  0% { transform: scaleY(1) scaleX(1); }
+  50% { transform: scaleY(1.3) scaleX(0.8); }
+  100% { transform: scaleY(0.6) scaleX(1.2); }
+}
+
+details > summary .toggle-squash:hover {
+  color: #0d2d5e;
+}
+
+/* ===== 3. ORIGIN-AWARE MENU ===== */
+.menu-origin-aware {
+  position: absolute;
+  min-width: 200px;
+  background: white;
+  border: 1px solid #dde3ec;
+  border-radius: 8px;
+  box-shadow: 0 10px 32px rgba(0,0,0,0.08);
+  opacity: 0;
+  transform-origin: top right;
+  transform: scale(0.8) translateY(-10px);
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 1000;
+  padding: 8px 0;
+}
+
+.menu-origin-aware.active {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  pointer-events: auto;
+}
+
+.menu-origin-aware li {
+  list-style: none;
+  padding: 0;
+}
+
+.menu-origin-aware a {
+  display: block;
+  padding: 10px 16px;
+  color: #1a2535;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+
+.menu-origin-aware a:hover {
+  background: #f0f4f8;
+  color: #0d7a6e;
+  padding-left: 20px;
+}
+
+/* ===== 4. TAP PILL GLIDE (Filter Pills) ===== */
+.pill-glide {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border: 1.5px solid #dde3ec;
+  border-radius: 20px;
+  background: white;
+  color: #1a2535;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.pill-glide::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(13, 122, 110, 0.1);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.4s, height 0.4s;
+}
+
+.pill-glide:active::before {
+  width: 300px;
+  height: 300px;
+}
+
+.pill-glide:hover {
+  border-color: #0d7a6e;
+  color: #0d7a6e;
+  transform: translateY(-2px);
+}
+
+.pill-glide.active {
+  background: #0d7a6e;
+  color: white;
+  border-color: #0d7a6e;
+}
+
+/* ===== 5. MAGNETIC BUTTON ===== */
+.btn-magnetic {
+  position: relative;
+  padding: 12px 28px;
+  border: 2px solid #1a4d8f;
+  border-radius: 6px;
+  background: white;
+  color: #1a4d8f;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  overflow: hidden;
+}
+
+.btn-magnetic::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: #1a4d8f;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: -1;
+}
+
+.btn-magnetic:hover::before {
+  width: 400px;
+  height: 400px;
+}
+
+.btn-magnetic:hover {
+  color: white;
+  border-color: #1a4d8f;
+  transform: scale(1.05);
+}
+
+/* ===== 6. BUTTON TO PROGRESS ===== */
+.btn-progress {
+  position: relative;
+  padding: 12px 28px;
+  background: #1a4d8f;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s;
+}
+
+.btn-progress::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 0%;
+  background: rgba(255,255,255,0.2);
+  transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 1;
+  border-radius: 6px;
+}
+
+.btn-progress:active::after {
+  animation: progress-sweep 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes progress-sweep {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+.btn-progress:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ===== 7. SKELETON HANDOFF (Loading State) ===== */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #f0f4f8 0%,
+    #e0e8f0 50%,
+    #f0f4f8 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-load 1.5s infinite;
+  border-radius: 4px;
+}
+
+@keyframes skeleton-load {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.skeleton.text { height: 16px; margin: 8px 0; }
+.skeleton.card { height: 200px; border-radius: 8px; margin: 16px 0; }
+
+/* ===== 8. SEARCH EXPAND ===== */
+.search-expand {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #f0f4f8;
+  border: 1.5px solid #dde3ec;
+  border-radius: 24px;
+  padding: 8px 16px;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  width: auto;
+  min-width: 100px;
+}
+
+.search-expand input {
+  border: none;
+  background: transparent;
+  outline: none;
+  color: #1a2535;
+  font-size: 14px;
+  width: 0;
+  transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.search-expand.active {
+  background: white;
+  border-color: #0d7a6e;
+  box-shadow: 0 4px 16px rgba(13, 122, 110, 0.1);
+}
+
+.search-expand.active input {
+  width: 200px;
+}
+
+.search-expand-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  color: #0d7a6e;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
