@@ -36,17 +36,8 @@
     },
     {
       "route": "/blog",
-      "rewrite": "/blog/index.html"
-    },
-    {
-      "route": "/blog/",
-      "rewrite": "/blog/index.html"
-    },
-    {
-      "route": "/blog/*.html",
-      "headers": {
-        "Cache-Control": "public, max-age=3600"
-      }
+      "rewrite": "/blog/index.html",
+      "statusCode": 200
     },
     {
       "route": "/.git/*",
