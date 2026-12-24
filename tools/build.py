@@ -57,7 +57,7 @@ def clean_urls(html):
         return base + path
     return CLEAN_LINK.sub(fix, html)
 
-def page(fname, title, desc, body, head_extra="", noindex=False, full_title=None):
+def page(fname, title, desc, body, head_extra="", noindex=False, full_title=None, og_image=None):
     cur = ' aria-current="page"'
     cta = ' class="nav-cta"'
     items = []
@@ -107,9 +107,9 @@ def page(fname, title, desc, body, head_extra="", noindex=False, full_title=None
 {seo}  <meta property="og:title" content="{full_title}">
   <meta property="og:description" content="{desc}">
 {og_url}  <meta property="og:type" content="website">
-  <meta property="og:image" content="https://www.spectrumarch.org/assets/icons/icon-512.png">
+  <meta property="og:image" content="{og_image or 'https://www.spectrumarch.org/assets/icons/icon-512.png'}">
   <meta property="og:site_name" content="Spectrum Arch, Inc.">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="{'summary_large_image' if og_image else 'summary'}">
   <meta name="theme-color" content="#2f6f8f">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -1200,7 +1200,7 @@ def nice_date(d):
     return f"{dt.strftime('%B')} {dt.day}, {dt.year}"
 
 def words(p):
-    return len(re.sub(r"<[^>]+>", " ", p["body"]).split())
+    return len(re.sub(r"<[^>]+>", " ", re.sub(r"<style\b.*?</style>", " ", p["body"], flags=re.S)).split())
 
 def author_box(p):
     if p["author"] != "Asad M. Butt":
@@ -1278,10 +1278,11 @@ f'''    <article class="section post">
         "author": {"@type": "Person", "name": p["author"], "jobTitle": p["author_title"]},
         "publisher": {"@type": "NGO", "name": "Spectrum Arch, Inc.", "logo": {"@type": "ImageObject", "url": SITE + "/assets/icons/icon-512.png"}},
         "mainEntityOfPage": SITE + f"/blog/{p['slug']}.html",
+        **({"image": SITE + p["image"]} if p.get("image") else {}),
         "keywords": ", ".join(p["tags"])})
       + faq_ld(p["body"])
       + ld(crumbs(("Home", ""), ("Blog", "blog.html"), (CATEGORIES[cat_of(p)][0], f"blog/topics/{cat_of(p)}.html"), (p["title"], f"blog/{p['slug']}.html"))),
-     full_title=f'{p["title"]} | Spectrum Arch')
+     full_title=f'{p["title"]} | Spectrum Arch', og_image=(SITE + p["image"]) if p.get("image") else None)
 
 featured = POSTS[0] if POSTS else None
 rest = POSTS[1:]
