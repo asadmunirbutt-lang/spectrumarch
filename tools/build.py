@@ -87,6 +87,15 @@ def page(fname, title, desc, body, head_extra="", noindex=False, full_title=None
     else:
         seo = f'  <link rel="canonical" href="{canon}">\n'
     og_url = "" if noindex else f'  <meta property="og:url" content="{canon}">\n'
+    # Pages with no structured data of their own get a WebPage + breadcrumb block.
+    if not noindex and "application/ld+json" not in head_extra and fname != "index.html":
+        _t = {"contact.html": "ContactPage", "about.html": "AboutPage"}.get(fname, "WebPage")
+        head_extra = ld({"@context": "https://schema.org", "@type": _t, "name": full_title, "description": desc,
+                         "url": canon, "inLanguage": "en-US",
+                         "isPartOf": {"@type": "WebSite", "name": "Spectrum Arch, Inc.", "url": SITE + "/"},
+                         "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [
+                             {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+                             {"@type": "ListItem", "position": 2, "name": title, "item": canon}]}}) + head_extra
     analytics_tag = (f'  <script src="/assets/js/analytics.js" data-ga="{GA_ID}" data-ads="{ADS_ID}" data-ads-lead="{ADS_LEAD}" defer></script>' if TRACKING else "")
     html = f'''<!DOCTYPE html>
 <html lang="en">
@@ -99,6 +108,8 @@ def page(fname, title, desc, body, head_extra="", noindex=False, full_title=None
   <meta property="og:description" content="{desc}">
 {og_url}  <meta property="og:type" content="website">
   <meta property="og:image" content="https://www.spectrumarch.org/assets/icons/icon-512.png">
+  <meta property="og:site_name" content="Spectrum Arch, Inc.">
+  <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#2f6f8f">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
