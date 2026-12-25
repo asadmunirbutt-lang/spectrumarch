@@ -70,7 +70,7 @@
     }).catch(function () {
       sending = false;
       if (button) { button.disabled = false; button.textContent = 'Join the waitlist'; }
-      showError('We couldn\'t send your request. Please try again, or email <a href="mailto:info@spectrumarch.org">info@spectrumarch.org</a> or call <a href="tel:+13179910361">317-991-0361</a>.');
+      showError('We couldn\'t send your request. Please try again, or email <a href="mailto:info@spectrumarch.org">info@spectrumarch.org</a> or call <a href="tel:+15189123561">518-912-3561</a>.');
     });
   });
 })();

@@ -10,8 +10,8 @@ ADS_LEAD = os.environ.get("GOOGLE_ADS_LEAD", "AW-18508824359/Wl01CNDAxpodEKf-2Pl
 TRACKING = bool(GA_ID or ADS_ID)
 WL_JS = '  <script src="/assets/js/waitlist.js?v=20261205b" defer></script>\n'
 EMAIL = "info@spectrumarch.org"
-PHONE = "317-991-0361"
-TEL = "+13179910361"
+PHONE = "518-912-3561"
+TEL = "+15189123561"
 EIN = "42-3421753"
 
 NAV = [("index.html","Home"),

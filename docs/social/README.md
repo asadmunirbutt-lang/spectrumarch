@@ -28,7 +28,7 @@ Not deployed to the website. This folder is for your use only.
 - **Handle / username:** `spectrumarch`. If taken, use `spectrumarchinc`, then `spectrumarchny`. Use the same one everywhere if you can.
 - **Sign-up email:** info@spectrumarch.org (not a personal email, so the account belongs to the organization).
 - **Website:** https://www.spectrumarch.org
-- **Phone:** 317-991-0361
+- **Phone:** 518-912-3561
 - **Location:** Clifton Park, NY (service area: Saratoga County and the Capital Region)
 - **Category:** Nonprofit Organization (Facebook) · Individual and Family Services (LinkedIn)
 - **Security:** turn on two-factor authentication, and add **at least two admins** (Asad plus one board member), so the organization never gets locked out of its own page.
